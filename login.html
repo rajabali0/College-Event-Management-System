@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glocal University Event Portal</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+  header { background: #007bff; color: #fff; padding: 1rem; text-align: center; }
+  nav { display: flex; justify-content: center; background: #333; }
+  nav a { color: white; text-decoration: none; padding: 1rem; }
+  nav a:hover { background: #555; }
+  .panel { padding: 1.5rem; max-width: 1200px; margin: auto; }
+  .form-box { background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+  .hidden { display: none; }
+  input, select { width: 100%; padding: 8px; margin: 6px 0; border:1px solid #ccc; border-radius:4px; }
+  button { background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #0056b3; }
+  table { width: 100%; border-collapse: collapse; background: white; margin-top: 1rem; }
+  th, td { border: 1px solid #ccc; text-align: center; padding: 8px; }
+  th { background: #007bff; color: white; }
+  audio, video { width: 160px; }
+  footer { position: fixed; bottom: 0; width: 100%; background: #111; color: white; padding: 10px; overflow: hidden; white-space: nowrap; }
+  .scroll-text { display: inline-block; padding-left: 100%; animation: scroll-left 40s linear infinite; }
+  @keyframes scroll-left { 0%{transform:translateX(0);}100%{transform:translateX(-100%);} }
+  .success-msg { color: green; font-weight: bold; text-align: center; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glocal University Event Portal</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+  header { background: #007bff; color: #fff; padding: 1rem; text-align: center; }
+
+  /* New navigation section */
+  nav.main-nav {
+    display: flex;
+    justify-content: center;
+    background: #333;
+  }
+  nav.main-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  nav.main-nav a:hover {
+    background: #555;
+  }
+
+  /* existing styles */
+  nav { display: flex; justify-content: center; background: #333; }
+  nav a { color: white; text-decoration: none; padding: 1rem; }
+  nav a:hover { background: #555; }
+  .panel { padding: 1.5rem; max-width: 1200px; margin: auto; }
+  .form-box { background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+  .hidden { display: none; }
+  input, select { width: 100%; padding: 8px; margin: 6px 0; border:1px solid #ccc; border-radius:4px; }
+  button { background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #0056b3; }
+  table { width: 100%; border-collapse: collapse; background: white; margin-top: 1rem; }
+  th, td { border: 1px solid #ccc; text-align: center; padding: 8px; }
+  th { background: #007bff; color: white; }
+  audio, video { width: 160px; }
+  footer { position: fixed; bottom: 0; width: 100%; background: #111; color: white; padding: 10px; overflow: hidden; white-space: nowrap; }
+  .scroll-text { display: inline-block; padding-left: 100%; animation: scroll-left 40s linear infinite; }
+  @keyframes scroll-left { 0%{transform:translateX(0);}100%{transform:translateX(-100%);} }
+  .success-msg { color: green; font-weight: bold; text-align: center; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 Glocal University</h1>
+  <p>Event Participation Portal</p>
+</header>
+
+<!-- ✅ Added Header Navigation Section -->
+<nav class="main-nav">
+  <a href="index.html">About</a>
+  <a href="Event Home.html">Event</a>
+</nav>
+<!-- ✅ End Header Navigation Section -->
+
+<!-- LOGIN / SIGNUP -->
+<section id="auth" class="panel">
+  <div class="form-box" id="login-box">
+    <h2>Login</h2>
+    <input id="login-user" placeholder="Username" />
+    <input id="login-pass" placeholder="Password" type="password" />
+    <button onclick="login()">Login</button>
+    <p id="login-error" style="color:red"></p>
+    <p>Don't have an account? <a href="#" onclick="toggleAuth('signup')">Sign up</a></p>
+  </div>
+
+  <div class="form-box hidden" id="signup-box">
+    <h2>Sign Up</h2>
+    <input id="signup-user" placeholder="Username" />
+    <input id="signup-email" placeholder="Email" type="email" />
+    <input id="signup-pass" placeholder="Password" type="password" />
+    <button onclick="signup()">Create Account</button>
+    <p id="signup-error" style="color:red"></p>
+    <p>Already have an account? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+  <nav id="nav-bar">
+    <a href="#" id="nav-user" class="hidden" onclick="showUserPanel()">User Dashboard</a>
+    <a href="#" id="nav-admin" class="hidden" onclick="showAdminPanel()">Admin Dashboard</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+
+  <!-- USER PANEL -->
+  <section id="user" class="panel hidden">
+    <h2>Welcome, <span id="user-name"></span> 🎉</h2>
+    <p>Select a category to participate:</p>
+    <button onclick="openForm('Singing')">🎤 Singing</button>
+    <button onclick="openForm('Dancing')">💃 Dancing</button>
+    <button onclick="openForm('Background Music')">🎧 Background Music</button>
+
+    <div id="user-submissions" style="margin-top:2rem;"></div>
+  </section>
+
+  <!-- PARTICIPATION FORM -->
+
+  <section id="participation-form" class="panel hidden">
+    <div class="form-box">
+      <h2 id="form-title">Participation Form</h2>
+      <input id="p-name" placeholder="Full Name">
+      <input id="p-email" placeholder="Email" type="email">
+      <input id="p-branch" placeholder="Branch">
+      <input id="p-contact" placeholder="Contact Number">
+      <input id="p-track" type="file" accept="audio/*,video/*">
+      <button onclick="submitForm()">Submit</button>
+      <button onclick="showUserPanel()">Back</button>
+      <p id="success-msg" class="success-msg hidden">✅ Participation submitted successfully!</p>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL (VISIBLE ONLY TO ADMIN) -->
+  <section id="admin" class="panel hidden">
+    <h2>Admin Dashboard</h2>
+    <div id="participants-table"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="scroll-text">🎵 College Cultural Fest – Singing, Dancing & Music Competitions 🎤💃🎧&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      &#8668;&nbsp;Come and join us at Glocal University, where academic excellence meets global opportunities.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🌍&nbsp;Delhi-Yamunotri Marg (State Highway 57), Mirzapur Pole, Dist - Saharanpur, U.P. - 247121, India
+</div>
+</footer>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let participants = JSON.parse(localStorage.getItem("participants")) || [];
+let currentUser = null;
+let selectedCategory = null;
+
+// default admin
+if (!users.find(u => u.username === "admin")) {
+  users.push({ username:"admin", password:"admin123", role:"admin", email:"admin@portal.com" });
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+function toggleAuth(mode) {
+  document.getElementById("login-box").classList.toggle("hidden", mode === "signup");
+  document.getElementById("signup-box").classList.toggle("hidden", mode === "login");
+}
+
+function signup() {
+  const u = document.getElementById("signup-user").value.trim();
+  const e = document.getElementById("signup-email").value.trim();
+  const p = document.getElementById("signup-pass").value.trim();
+  const error = document.getElementById("signup-error");
+
+  if (!u || !e || !p) { error.textContent = "All fields required."; return; }
+  if (users.find(x => x.username === u)) { error.textContent = "Username already exists."; return; }
+
+  users.push({ username: u, email: e, password: p, role: "user" });
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Account created successfully!");
+  toggleAuth("login");
+}
+
+function login() {
+  const u = document.getElementById("login-user").value.trim();
+  const p = document.getElementById("login-pass").value.trim();
+  const error = document.getElementById("login-error");
+  const user = users.find(x => x.username === u && x.password === p);
+  if (!user) { error.textContent = "Invalid credentials."; return; }
+
+  currentUser = user;
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+
+  // Admin vs User check
+  if (user.role === "admin") {
+    document.getElementById("nav-admin").classList.remove("hidden");
+    document.getElementById("nav-user").classList.add("hidden");
+    showAdminPanel();
+  } else {
+    document.getElementById("nav-admin").classList.add("hidden"); // hide admin nav for users
+    document.getElementById("admin").classList.add("hidden"); // hide admin section completely
+    document.getElementById("nav-user").classList.remove("hidden");
+    showUserPanel();
+  }
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+}
+
+function hideAll() {
+  document.querySelectorAll("section.panel").forEach(sec=>sec.classList.add("hidden"));
+}
+
+function showUserPanel() {
+  hideAll();
+  document.getElementById("user").classList.remove("hidden");
+  document.getElementById("user-name").innerText = currentUser.username;
+  displayUserSubmissions();
+}
+
+function openForm(cat) {
+  hideAll();
+  selectedCategory = cat;
+  document.getElementById("form-title").innerText = cat + " Participation Form";
+  document.getElementById("participation-form").classList.remove("hidden");
+  document.getElementById("success-msg").classList.add("hidden");
+}
+
+function submitForm() {
+  const name = document.getElementById("p-name").value.trim(),
+        email = document.getElementById("p-email").value.trim(),
+        branch = document.getElementById("p-branch").value.trim(),
+        contact = document.getElementById("p-contact").value.trim();
+  const file = document.getElementById("p-track").files[0];
+  if (!name || !email || !branch || !contact || !file) { alert("Please fill all details."); return; }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    participants.push({
+      user: currentUser.username,
+      name, email, branch, contact,
+      category: selectedCategory,
+      track: file.name,
+      trackURL: e.target.result
+    });
+    localStorage.setItem("participants", JSON.stringify(participants));
+    document.getElementById("success-msg").classList.remove("hidden");
+    setTimeout(() => { showUserPanel(); }, 1500);
+  };
+  reader.readAsDataURL(file);
+}
+
+function displayUserSubmissions() {
+  const userEntries = participants.filter(p => p.user === currentUser.username);
+  const container = document.getElementById("user-submissions");
+  if (!userEntries.length) { container.innerHTML = "<p>No submissions yet.</p>"; return; }
+
+  container.innerHTML = `
+    <h3>Your Submissions</h3>
+    <table>
+      <tr><th>Category</th><th>Track</th><th>Play</th></tr>
+      ${userEntries.map(p => `
+        <tr>
+          <td>${p.category}</td>
+          <td>${p.track}</td>
+          <td>${isVideo(p.track)?`<video controls src="${p.trackURL}"></video>`:`<audio controls src="${p.trackURL}"></audio>`}</td>
+        </tr>`).join("")}
+    </table>`;
+}
+
+function showAdminPanel() {
+  hideAll();
+  document.getElementById("admin").classList.remove("hidden");
+  displayParticipants();
+}
+
+function displayParticipants() {
+  const table = document.getElementById("participants-table");
+  if (!participants.length) { table.innerHTML = "<p>No participants yet.</p>"; return; }
+  table.innerHTML = `
+    <table>
+      <tr><th>User</th><th>Name</th><th>Email</th><th>Category</th><th>Track</th><th>Play</th></tr>
+      ${participants.map(p => `
+        <tr>
+          <td>${p.user}</td>
+          <td>${p.name}</td>
+          <td>${p.email}</td>
+          <td>${p.category}</td>
+          <td>${p.track}</td>
+          <td>${isVideo(p.track)?`<video controls src="${p.trackURL}"></video>`:`<audio controls src="${p.trackURL}"></audio>`}</td>
+        </tr>`).join("")}
+    </table>`;
+}
+
+function isVideo(name) { return /\.(mp4|webm|ogg)$/i.test(name); }
+</script>
+</body>
+</html>

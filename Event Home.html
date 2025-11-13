@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glocal University Event Portal</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            transition: color 0.3s ease;
+        }
+        header h1:hover {
+            color: #e9ecef;
+        }
+        nav ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+            color: #ffd700;
+        }
+
+        /* Events section */
+        .events {
+            margin: 20px 0;
+        }
+        .event {
+            background: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .event:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            background-color: #f8f9fa;
+        }
+        .event h2 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .event p {
+            margin-bottom: 10px;
+        }
+        .event .date {
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Gallery section */
+        .gallery {
+            margin: 40px 0;
+            overflow: hidden;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .gallery h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+        .scroll-container {
+            display: flex;
+            width: calc(200px * 6);
+            animation: scroll 20s linear infinite;
+        }
+        .scroll-container:hover {
+            animation-play-state: paused;
+        }
+        .scroll-container img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            margin-right: 10px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .scroll-container img:hover {
+            transform: scale(1.05);
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 20px;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+            .scroll-container {
+                width: calc(150px * 6);
+            }
+            .scroll-container img {
+                width: 150px;
+                height: 112px;
+            }
+        }
+        /* Coordinator Section */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+    .member {
+      background: #e9f2ff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .member:hover {
+      transform: translateY(-6px);
+      background: #d6e9ff;
+    }
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 3px solid #007bff;
+      transition: transform 0.3s;
+    }
+    .member img:hover {
+      transform: scale(1.1);
+    }
+    .member h3 {
+      color: #007bff;
+      margin-bottom: 5px;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓Glocal University Event Portal</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="Event Home.html">Events</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Image Slideshow</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Verdana, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+}
+.mySlides { display: none; }
+
+.slideshow-container {
+  max-width: 900px;
+  height: 500px; /* Fixed height for all images */
+  position: relative;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Image styling (fixed size and centered) */
+.slideshow-container img {
+  width: 100%;
+  height: 500px; /* Match container height */
+  object-fit: cover; /* Keeps aspect ratio and fills area */
+  border-radius: 10px;
+}
+
+.text {
+  color: #fff;
+  font-size: 18px;
+  padding: 10px 20px;
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  border-radius: 0 0 10px 10px;
+}
+
+.dot-container {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 3px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+</style>
+</head>
+<body>
+
+<div class="slideshow-container">
+
+  <div class="mySlides fade">
+    <img src="2.gif" alt="Nature">
+    <div class="text">Beautiful Party View</div>
+  </div>
+
+  <div class="mySlides fade">
+    <img src="3.gif" alt="Snow">
+    <div class="text">Event Lighting Show</div>
+  </div>
+
+  <div class="mySlides fade">
+    <img src="4.gif" alt="City">
+    <div class="text">Peaceful Singer & Lights</div>
+  </div>
+
+</div>
+
+<div class="dot-container">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+  <span class="dot" onclick="currentSlide(3)"></span> 
+</div>
+
+<script>
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+  let i;
+  const slides = document.getElementsByClassName("mySlides");
+  const dots = document.getElementsByClassName("dot");
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) {slideIndex = 1}    
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex - 1].style.display = "block";  
+  dots[slideIndex - 1].className += " active";
+  setTimeout(showSlides, 3000); // Change image every 3 seconds
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+    <main class="container">
+        <section class="events">
+            <h2>Upcoming Events</h2>
+            <div class="event">
+                <h2>Ayurveda Day Celebration</h2>
+                <p class="date">Date: September 25, 2025 | Time: 10 AM - 4 PM</p>
+                <p>Location: Main Auditorium</p>
+                <p>Participation: Singing, Dancing, Shayari</p>
+            </div>
+            <div class="event">
+                <h2>Vaibhavam Onam Mahotsavam</h2>
+                <p class="date">Date: September 23, 2025 | Time: 8 AM </p>
+                <p>Location: Auditorium</p>
+                <p>Participation: Singing, Dancing, Shayari.</p>
+            </div>
+            <div class="event">
+                <h2>Guest Lecture: AI in Education</h2>
+                <p class="date">Date: November 5, 2025 | Time: 2 PM - 4 PM</p>
+                <p>Location: Lecture Hall 101</p>
+                <p>Join Dr. Smith for insights on AI's role in learning.</p>
+            </div>
+        </section>
+
+<!-- Coordinators -->
+  <section id="team">
+    <h2><font color="#007bff"><center><u>Event Coordinators & Core Committee</u></center></h2></font>
+    <div class="team">
+      <div class="member">
+        <img src="Fatima Aqil.jpg" alt="Coordinator 1" />
+        <h3>Ms. Fatima Aqil</h3>
+        <p>Faculty Coordinator</p>
+      </div>
+      <div class="member">
+        <img src="12.jpg" alt="Coordinator 2" />
+        <h3>Dr. Faraz Khan</h3>
+        <p>Co-Coordinator</p>
+      </div>
+      <div class="member">
+        <img src="13.jpg" alt="Core Committee" />
+        <h3>Student Core Team</h3>
+        <p>Rajab | Sohail | Faishal | Md Sameer</p>
+      </div>
+    </div>
+  </section>
+
+
+
+        <section class="gallery">
+            <h2>Event Highlights</h2>
+            <div class="scroll-container">
+                <img src="1.jpg" alt="Event Photo 1">
+                <img src="2.jpg" alt="Event Photo 2">
+                <img src="3.jpg" alt="Event Photo 3">
+                <img src="4.jpg" alt="Event Photo 4">
+                <img src="5.jpg" alt="Event Photo 5">
+                <img src="6.jpg" alt="Event Photo 6">
+                <img src="7.jpg" alt="Event Photo 1">
+                <img src="8.jpg" alt="Event Photo 2">
+                <img src="9.jpg" alt="Event Photo 2">
+                <img src="10.jpg" alt="Event Photo 2">
+                <img src="11.jpg" alt="Event Photo 2">
+                <img src="12.jpg" alt="Event Photo 2">
+                <img src="13.jpg" alt="Event Photo 2">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Glocal University. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
